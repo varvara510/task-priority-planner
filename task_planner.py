@@ -55,3 +55,21 @@ def priority(task, today):
     else:
         urgency = 1
     return task["importance"] * urgency, days_left
+
+def show_tasks(tasks):
+    if not tasks:
+        print("Список задач пуст.")
+        return
+    today = date.today()
+    ranked = sorted(tasks, key=lambda t: priority(t, today)[0], reverse=True)
+    print("\n№  Приоритет   Срок      Осталось   Задача")
+    for i, task in enumerate(ranked, 1):
+        p, days_left = priority(task, today)
+        deadline = datetime.fromisoformat(task["deadline"]).strftime("%d.%m.%Y")
+        if days_left < 0:
+            status, mark = "ПРОСРОЧЕНА", "!!!"
+        elif days_left == 0:
+            status, mark = "сегодня", "   "
+        else:
+            status, mark = f"{days_left} дн.", "   "
+        print(f"{i:>2}. {p:^9} {deadline:>10} {status:>9} {mark} {task['title']}")

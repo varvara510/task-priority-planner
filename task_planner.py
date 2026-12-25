@@ -73,3 +73,17 @@ def show_tasks(tasks):
         else:
             status, mark = f"{days_left} дн.", "   "
         print(f"{i:>2}. {p:^9} {deadline:>10} {status:>9} {mark} {task['title']}")
+
+def delete_task(tasks):
+    if not tasks:
+        print("Список задач пуст.")
+        return
+    show_tasks(tasks)
+    title = input("Введите название задачи для удаления: ").strip()
+    for task in tasks:
+        if task["title"] == title:
+            tasks.remove(task)
+            save_tasks(tasks)
+            print("Задача удалена.")
+            return
+    print("Задача с таким названием не найдена.")

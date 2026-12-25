@@ -29,7 +29,8 @@ def add_task(tasks):
             break
         except ValueError:
             print("Ошибка: дата в формате ДД.ММ.ГГГГ, например 20.12.2026.")
-    while True:
+
+while True:
         raw = input("Важность (1 - низкая, 2 - средняя, 3 - высокая): ").strip()
         if raw in ("1", "2", "3"):
             importance = int(raw)
@@ -42,3 +43,4 @@ def add_task(tasks):
     })
     save_tasks(tasks)
     print("Задача добавлена.")
+   

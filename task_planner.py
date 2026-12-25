@@ -87,3 +87,28 @@ def delete_task(tasks):
             print("Задача удалена.")
             return
     print("Задача с таким названием не найдена.")
+
+def main():
+    tasks = load_tasks()
+    while True:
+        print("\n=== Планировщик приоритизации задач ===")
+        print("1 - Добавить задачу")
+        print("2 - Показать список задач (по приоритету)")
+        print("3 - Удалить задачу")
+        print("4 - Выход")
+        choice = input("Выберите пункт меню: ").strip()
+        if choice == "1":
+            add_task(tasks)
+        elif choice == "2":
+            show_tasks(tasks)
+        elif choice == "3":
+            delete_task(tasks)
+        elif choice == "4":
+            print("Работа завершена.")
+            break
+        else:
+            print("Ошибка: введите число от 1 до 4.")
+
+
+if __name__ == "__main__":
+    main()

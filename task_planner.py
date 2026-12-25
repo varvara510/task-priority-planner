@@ -43,4 +43,15 @@ while True:
     })
     save_tasks(tasks)
     print("Задача добавлена.")
+
    
+def priority(task, today):
+    """Приоритет по формуле P = W * U: W - важность, U - срочность."""
+    days_left = (datetime.fromisoformat(task["deadline"]).date() - today).days
+    if days_left < 0:
+        urgency = 3
+    elif days_left <= 3:
+        urgency = 2
+    else:
+        urgency = 1
+    return task["importance"] * urgency, days_left
